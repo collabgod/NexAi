@@ -1,0 +1,580 @@
+@import "tailwindcss";
+
+/* 1. 定义两套颜色变量 */
+:root {
+  /* --- ☀️ 白天模式 (默认) - 优化可读性 --- */
+  --bg-color: #ffffff;          /* 纯白背景，更清爽 */
+  --panel-bg: rgba(255, 255, 255, 0.95); /* 更高透明度面板 */
+  --text-primary: #0a0a0a;      /* 更深的黑色文字，提高对比度 */
+  --text-secondary: #52525b;    /* 更深的灰色次要文字 */
+  --border-color: #d4d4d8;      /* 更明显的边框 */
+  --dot-color: #e4e4e7;         /* 网格点颜色 */
+  --accent-glow: 59, 130, 246;  /* 蓝色光晕 (RGB) */
+  --logo-bg: #f9fafb;
+  --btn-hover: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  /* --- 🌙 黑夜模式 (激活时) - 优化版本，提高可读性 --- */
+  --bg-color: #0a0a0a;          /* 更深的背景，减少眼睛疲劳 */
+  --panel-bg: rgba(30, 30, 32, 0.92);    /* 更高透明度的面板，增强层次 */
+  --text-primary: #f1f1f2;      /* 更亮的主文字，提高对比度 */
+  --text-secondary: #b4b4b8;    /* 更亮的次要文字 */
+  --border-color: #3a3a3d;      /* 更明显的边框 */
+  --dot-color: #4a4a4e;         /* 更可见的网格点 */
+  --accent-glow: 99, 102, 241;  /* 更柔和的蓝紫色光晕 (Indigo) */
+  --logo-bg: #2a2a2d;
+  --btn-hover: rgba(255, 255, 255, 0.12);
+}
+
+/* 2. 应用变量 */
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease; /* 丝滑过渡 */
+}
+
+/* 编辑器模式下禁止body滚动 */
+body.editor-mode {
+  overflow: hidden;
+}
+
+/* 响应式断点 - 小屏幕优化 */
+@media (max-width: 768px) {
+  /* 聊天面板和图层面板在小屏幕上全屏显示 */
+  .fixed.w-\[380px\],
+  .fixed.w-\[280px\] {
+    width: 100vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    border-radius: 0 !important;
+  }
+  
+  /* 工具栏在小屏幕上适当缩小 */
+  .zoom-menu-container {
+    scale: 0.9;
+  }
+  
+  /* 移动端按钮增大点击区域 */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* 中等屏幕下调整面板宽度 */
+  .fixed.w-\[380px\] {
+    width: min(380px, calc(100vw - 2rem)) !important;
+  }
+  
+  .fixed.w-\[280px\] {
+    width: min(280px, calc(100vw - 2rem)) !important;
+  }
+}
+
+/* 防止内容溢出和滚动问题 */
+* {
+  box-sizing: border-box;
+}
+
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+/* 确保文本不会超出容器 */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 选中框样式优化 */
+.canvas-container {
+    background: transparent !important;
+}
+
+/* --- Shimmer Loading Animation (微光骨架屏) --- */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite linear;
+  background: linear-gradient(
+    to right,
+    var(--panel-bg) 4%,
+    var(--border-color) 25%,
+    var(--panel-bg) 36%
+  );
+  background-size: 1000px 100%;
+}
+
+/* --- Popover Enter Animations (兼容 animate-in 工具类) --- */
+@keyframes ui-enter-combo {
+  from {
+    opacity: var(--ui-enter-opacity-from, 1);
+    transform: translate3d(0, var(--ui-enter-y-from, 0), 0) scale(var(--ui-enter-scale-from, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-in {
+  --ui-enter-opacity-from: 1;
+  --ui-enter-scale-from: 1;
+  --ui-enter-y-from: 0;
+  --ui-enter-duration: 200ms;
+  animation: ui-enter-combo var(--ui-enter-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.fade-in {
+  --ui-enter-opacity-from: 0;
+}
+
+.zoom-in-95 {
+  --ui-enter-scale-from: 0.95;
+}
+
+.slide-in-from-top-2 {
+  --ui-enter-y-from: -8px;
+}
+
+.duration-100.animate-in {
+  --ui-enter-duration: 100ms;
+}
+
+.duration-200.animate-in {
+  --ui-enter-duration: 200ms;
+}
+
+/* --- Landing Page Animations --- */
+
+/* Pulse Slow Animation */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 色团游动动画 - 路径1 (对角线游动) */
+@keyframes blob-float-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(80px, -50px) scale(1.1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(120px, 30px) scale(0.95);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(-40px, 60px) scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+/* 色团游动动画 - 路径2 (圆形游动) */
+@keyframes blob-float-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 0.5;
+  }
+  33% {
+    transform: translate(-60px, 80px) scale(1.15) rotate(120deg);
+    opacity: 0.7;
+  }
+  66% {
+    transform: translate(70px, -40px) scale(0.9) rotate(240deg);
+    opacity: 0.6;
+  }
+}
+
+/* 色团游动动画 - 路径3 (波浪游动) */
+@keyframes blob-float-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  20% {
+    transform: translate(-50px, -70px) scale(1.1);
+    opacity: 0.6;
+  }
+  40% {
+    transform: translate(30px, -90px) scale(0.95);
+    opacity: 0.7;
+  }
+  60% {
+    transform: translate(80px, -30px) scale(1.05);
+    opacity: 0.5;
+  }
+  80% {
+    transform: translate(-30px, 40px) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+.animate-blob-1 {
+  animation: blob-float-1 20s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+  animation: blob-float-2 25s ease-in-out infinite;
+}
+
+.animate-blob-3 {
+  animation: blob-float-3 30s ease-in-out infinite;
+}
+
+/* 色团游动动画 - 路径4 (右侧柔和游动) */
+@keyframes blob-float-4 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.45;
+  }
+  25% {
+    transform: translate(-70px, 50px) scale(1.08);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(40px, -60px) scale(0.92);
+    opacity: 0.55;
+  }
+  75% {
+    transform: translate(-50px, -30px) scale(1.12);
+    opacity: 0.6;
+  }
+}
+
+.animate-blob-4 {
+  animation: blob-float-4 22s ease-in-out infinite;
+}
+
+/* Language Float Animation */
+@keyframes language-float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.6;
+  }
+}
+
+.language-float {
+  animation: language-float 10s ease-in-out infinite;
+}
+
+/* Text Float Animation */
+@keyframes text-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+.animate-text-float {
+  animation: text-float 8s ease-in-out infinite;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-700 {
+  animation-delay: 0.7s;
+}
+
+.delay-800 {
+  animation-delay: 0.8s;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+/* Shimmer Button Animation */
+@keyframes shimmer-button {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-shimmer-button {
+  animation: shimmer-button 3s ease infinite;
+}
+
+/* Scan Line Showcase Animation */
+@keyframes scan-line {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.scan-line-showcase {
+  animation: scan-line 2s ease-in-out infinite;
+}
+
+/* Arrow Flow Animation */
+@keyframes arrow-flow {
+  0%, 100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: 10;
+  }
+}
+
+.arrow-flow {
+  stroke-dasharray: 5 5;
+  animation: arrow-flow 1.5s linear infinite;
+}
+
+/* Grid Animate */
+.grid-animate {
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(80px, 80px);
+  }
+}
+
+/* Spin Slow Animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Glitch Animation - 更慢的抖动 */
+@keyframes glitch {
+  0%, 100% {
+    transform: skewX(-10deg) translate(0);
+    filter: hue-rotate(0deg);
+  }
+  10% {
+    transform: skewX(-10deg) translate(-2px, 1px);
+  }
+  20% {
+    transform: skewX(-10deg) translate(2px, -1px);
+  }
+  30% {
+    transform: skewX(-10deg) translate(-1px, 2px);
+    filter: hue-rotate(90deg);
+  }
+  40% {
+    transform: skewX(-10deg) translate(1px, -2px);
+  }
+  50% {
+    transform: skewX(-10deg) translate(0);
+    filter: hue-rotate(0deg);
+  }
+  60% {
+    transform: skewX(-10deg) translate(-1px, 1px);
+  }
+  70% {
+    transform: skewX(-10deg) translate(1px, -1px);
+    filter: hue-rotate(-90deg);
+  }
+  80% {
+    transform: skewX(-10deg) translate(-2px, 2px);
+  }
+  90% {
+    transform: skewX(-10deg) translate(2px, -2px);
+  }
+}
+
+.animate-glitch {
+  animation: glitch 5s ease-in-out infinite; /* 从3s改为5s，更慢 */
+}
+
+.animate-glitch:hover {
+  animation: glitch 1s ease-in-out infinite; /* 从0.5s改为1s */
+}
+
+/* 糖豆人吃logo动画 - 简化关键帧实现流畅移动 */
+@keyframes bean-eat {
+  0% { transform: translateX(-140px); }
+  15% { transform: translateX(0); }
+  18% { transform: translateX(10px); }
+  43% { transform: translateX(135px); }
+  49% { transform: translateX(120px); }
+  55% { transform: translateX(110px); }
+  68% { transform: translateX(50px); }
+  78% { transform: translateX(0); }
+  84% { transform: translateX(-50px); }
+  92% { transform: translateX(-100px); }
+  100% { transform: translateX(-140px); }
+}
+
+@keyframes mouth-open {
+  0%, 10%, 65%, 100% { transform: scaleY(1); }
+  18% { transform: scaleY(2); }
+  20% { transform: scaleY(1); }
+  53% { transform: scaleY(2); }
+  56% { transform: scaleY(1); }
+}
+
+.animate-bean-eat {
+  animation: bean-eat 12s linear infinite;
+}
+
+.bean-mouth {
+  transform-origin: center;
+  animation: mouth-open 12s ease-in-out infinite;
+}
+
+/* Logo被吃掉和吐出的动画 - 更自然的过渡 */
+@keyframes logo-eaten {
+  0%, 14% {
+    opacity: 1;
+    transform: skewX(-10deg) scale(1) translateX(0) rotateZ(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: skewX(-10deg) scale(0.98) translateX(-2px) rotateZ(-3deg);
+  }
+  16% {
+    opacity: 1;
+    transform: skewX(-10deg) scale(0.9) translateX(-5px) rotateZ(-8deg);
+  }
+  17% {
+    opacity: 0.8;
+    transform: skewX(-10deg) scale(0.7) translateX(-10px) rotateZ(-15deg);
+  }
+  18% {
+    opacity: 0.4;
+    transform: skewX(-10deg) scale(0.4) translateX(-18px) rotateZ(-28deg);
+  }
+  19% {
+    opacity: 0;
+    transform: skewX(-10deg) scale(0.1) translateX(-25px) rotateZ(-40deg);
+  }
+  50%, 52% {
+    opacity: 0;
+    transform: skewX(-10deg) scale(0.1) translateX(-25px) rotateZ(-40deg);
+  }
+  53% {
+    opacity: 0.4;
+    transform: skewX(-10deg) scale(0.3) translateX(-20px) rotateZ(-30deg);
+  }
+  54% {
+    opacity: 0.7;
+    transform: skewX(-10deg) scale(0.6) translateX(-14px) rotateZ(-18deg);
+  }
+  55% {
+    opacity: 0.9;
+    transform: skewX(-10deg) scale(0.85) translateX(-7px) rotateZ(-8deg);
+  }
+  56% {
+    opacity: 1;
+    transform: skewX(-10deg) scale(1) translateX(0) rotateZ(0deg);
+  }
+  85%, 100% {
+    opacity: 1;
+    transform: skewX(-10deg) scale(1) translateX(0) rotateZ(0deg);
+  }
+}
+
+.logo-eaten {
+  animation: logo-eaten 12s cubic-bezier(0.4, 0, 0.2, 1) infinite, glitch 5s ease-in-out infinite;
+}
+
+/* 主页面logo左右轻微移动动画 */
+@keyframes sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-sway {
+  animation: sway 3s ease-in-out infinite;
+}
+
+/* Ellipsis Animation */
+@keyframes ellipsis {
+  0%, 100% {
+    content: '.';
+  }
+  33% {
+    content: '..';
+  }
+  66% {
+    content: '...';
+  }
+}
+
+.animate-ellipsis::after {
+  content: '.';
+  animation: ellipsis 1.5s infinite;
+}

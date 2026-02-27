@@ -1,0 +1,78 @@
+[2026-02-02 09:03:20] ERROR    nextagent:53 - ❌ MinIO初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-02 09:03:20] ERROR    nextagent:80 - ❌ 存储管理器初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-02 09:03:45] ERROR    nextagent:53 - ❌ MinIO初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-02 09:04:04] ERROR    nextagent:53 - ❌ MinIO初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-02 09:08:10] ERROR    nextagent:53 - ❌ MinIO初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-03 09:01:04] ERROR    nextagent:53 - ❌ MinIO初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-03 09:01:04] ERROR    nextagent:80 - ❌ 存储管理器初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-03 09:02:33] ERROR    nextagent:53 - ❌ MinIO初始化失败: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /nextagent-images?location= (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9000): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+[2026-02-05 12:06:45] ERROR    nexai:412 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-05 12:06:45] ERROR    nexai:451 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NextAgent\backend\server.py", line 413, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-05 13:52:42] ERROR    nexai:448 - Gemini API 请求超时
+[2026-02-05 16:42:58] ERROR    nexai:412 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-05 16:42:58] ERROR    nexai:451 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NextAgent\backend\server.py", line 413, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-06 09:54:23] ERROR    nexai:412 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-06 09:54:23] ERROR    nexai:451 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NextAgent\backend\server.py", line 413, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-06 10:45:37] ERROR    nexai:412 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-06 10:45:37] ERROR    nexai:451 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NextAgent\backend\server.py", line 413, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 12:42:29] ERROR    nexai:139 - ❌ 图片上传失败: S3 operation failed; code: InvalidAccessKeyId, message: The Access Key Id you provided does not exist in our records., resource: /nexai-images/user_1/project-thumbnails/1771908149452_306cef86d3c54cbe841986c28793fa24.png, request_id: 18971512EF158401, host_id: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8, bucket_name: nexai-images, object_name: user_1/project-thumbnails/1771908149452_306cef86d3c54cbe841986c28793fa24.png
+[2026-02-24 12:43:37] ERROR    nexai:69 - ❌ MinIO初始化失败: S3 operation failed; code: InvalidAccessKeyId, message: The Access Key Id you provided does not exist in our records., resource: /nexai-images, request_id: 18971522BD6712E1, host_id: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8, bucket_name: nexai-images
+[2026-02-24 12:43:37] ERROR    nexai:82 - ❌ 存储管理器初始化失败: S3 operation failed; code: InvalidAccessKeyId, message: The Access Key Id you provided does not exist in our records., resource: /nexai-images, request_id: 18971522BD6712E1, host_id: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8, bucket_name: nexai-images
+[2026-02-24 13:45:13] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 13:45:13] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 14:09:00] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 14:09:00] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 14:09:36] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 14:09:36] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 14:14:23] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 14:14:23] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 14:26:31] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 14:26:31] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 14:28:07] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 14:28:07] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
+[2026-02-24 14:28:35] ERROR    nexai:430 - API 返回 NO_IMAGE，无法生成图片
+[2026-02-24 14:28:35] ERROR    nexai:469 - ❌ Gemini API Error: 生成失败，API返回图片错误，请稍后重试
+Traceback (most recent call last):
+  File "D:\Desktop\NexAi\backend\server.py", line 431, in _call_model
+    raise Exception("生成失败，API返回图片错误，请稍后重试")
+Exception: 生成失败，API返回图片错误，请稍后重试
